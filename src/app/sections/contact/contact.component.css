@@ -1,0 +1,21 @@
+form {
+    max-width: 500px;
+}
+
+input,
+textarea {
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    background: black;
+    border: 2px solid #00ffcc;
+    color: #00ffcc;
+}
+
+textarea {
+    height: 120px;
+}
+
+button {
+    margin-top: 15px;
+}
