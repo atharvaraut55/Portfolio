@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-intro',
@@ -13,7 +13,8 @@ export class IntroComponent implements OnInit {
   text = `> PLAYER CONNECTED \n
 > NAME: ATHARVA \n
 > ROLE: FULL STACK DEVELOPER \n
-> SYSTEM READY `;
+> SYSTEM READY \n
+> `;
 
   displayedText = '';
   index = 0;

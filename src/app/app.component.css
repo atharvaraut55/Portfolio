@@ -1,16 +1,16 @@
 .reveal {
-    opacity: 0;
-    transform: translateY(80px);
-    transition: 1s ease;
+  opacity: 0;
+  transform: translateY(80px);
+  transition: 1s ease;
 }
 
 .reveal.active {
-    opacity: 1;
-    transform: translateY(0);
+  opacity: 1;
+  transform: translateY(0);
 }
 
 #projects {
-    overflow: hidden;
+  overflow: hidden;
 }
 
 .project-wrapper {
@@ -35,20 +35,50 @@
 }
 
 .project-track {
-    display: flex;
-    gap: 40px;
-    overflow-x: scroll;
-    scroll-behavior: smooth;
+  display: flex;
+  gap: 40px;
+  overflow-x: scroll;
+  scroll-behavior: smooth;
 }
 
 .project-card {
-    min-width: 300px;
-    height: 200px;
-    background: #111;
-    border: 2px solid #00ffcc;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    box-shadow: 0 0 20px #00ffcc;
+  min-width: 300px;
+  height: 200px;
+  background: #111;
+  border: 2px solid #00ffcc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: 0 0 20px #00ffcc;
+}
+
+body {
+  cursor:cell;
+}
+
+.glitch-cursor {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #00ffcc;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: cursor-glitch 0.2s infinite;
+  z-index: 9999;
+  /* cursor: none; */
+}
+
+@keyframes cursor-glitch {
+  0% {
+    box-shadow: 0 0 5px #00ffcc;
+  }
+
+  50% {
+    box-shadow: 0 0 12px #ff00ff;
+  }
+
+  100% {
+    box-shadow: 0 0 5px #00ffcc;
+  }
 }

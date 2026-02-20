@@ -1,12 +1,13 @@
 import { NgFor, NgIf } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
   imports: [NgFor, NgIf],
   templateUrl: './projects.component.html',
-  styleUrl: './projects.component.css'
+  styleUrl: './projects.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProjectsComponent {
 
@@ -60,4 +61,7 @@ export class ProjectsComponent {
   }
 
 
+  trackByTitle(index: number, project: any) {
+    return project.title;
+  }
 }

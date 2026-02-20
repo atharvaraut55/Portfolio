@@ -1,43 +1,43 @@
 /* You can add global styles to this file, and also import other style files */
 @font-face {
-    font-family: 'Pixel';
-    src: url('../src/assets/fonts/PressStart2P-Regular.ttf');
+  font-family: 'Pixel';
+  src: url('../src/assets/fonts/PressStart2P-Regular.ttf');
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Pixel';
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Pixel';
 }
 
 body {
-    background: #000;
-    color: #00ffcc;
-    overflow-x: hidden;
+  background: #000;
+  color: #00ffcc;
+  overflow-x: hidden;
 }
 
 section {
-    min-height: 100vh;
-    padding: 100px 100px;
+  min-height: 100vh;
+  padding: 100px 100px;
 }
 
 h1,
 h2 {
-    text-shadow: 0 0 10px #00ffcc;
+  text-shadow: 0 0 10px #00ffcc;
 }
 
 #intro {
-    background: url('./assets/background.gif') center/cover no-repeat;
-    position: relative;
-    z-index: 0;
+  background: url('./assets/background.gif') center/cover no-repeat;
+  position: relative;
+  z-index: 0;
 }
 
 #intro::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.7);
-    /* pointer-events: none; */
-    /* ✅ THIS IS THE KEY FIX */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  /* pointer-events: none; */
+  /* ✅ THIS IS THE KEY FIX */
 }
