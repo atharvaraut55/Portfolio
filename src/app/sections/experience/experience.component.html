@@ -1,1 +1,29 @@
-<p>experience works!</p>
+<h2>EXPERIENCE</h2>
+
+<div class="experience-list">
+  <div class="experience-card" *ngFor="let exp of experiences">
+
+    <!-- HEADER -->
+    <div class="exp-header">
+      <div>
+        <h3>{{ exp.title }}</h3>
+        <span class="company">{{ exp.company }}</span>
+      </div>
+
+      <span class="duration">{{ exp.duration }}</span>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <ul class="exp-points">
+      <li *ngFor="let point of exp.points">
+        {{ point }}
+      </li>
+    </ul>
+
+    <!-- TECHNOLOGIES -->
+    <div class="exp-tech">
+      <span *ngFor="let tech of exp.tech">{{ tech }}</span>
+    </div>
+
+  </div>
+</div>

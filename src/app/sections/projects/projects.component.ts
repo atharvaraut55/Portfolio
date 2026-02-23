@@ -1,5 +1,5 @@
 import { NgFor, NgIf } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener } from '@angular/core';
 
 @Component({
   selector: 'app-projects',
@@ -63,5 +63,12 @@ export class ProjectsComponent {
 
   trackByTitle(index: number, project: any) {
     return project.title;
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscPressed() {
+    if (this.selectedProject) {
+      this.close();
+    }
   }
 }

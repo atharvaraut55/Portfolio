@@ -6,11 +6,12 @@ import { ContactComponent } from './sections/contact/contact.component';
 import { ProjectsComponent } from './sections/projects/projects.component';
 import { SkillsComponent } from './sections/skills/skills.component';
 import { NgFor } from '@angular/common';
+import { ExperienceComponent } from './sections/experience/experience.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [NgFor, RouterOutlet, SidebarComponent, IntroComponent, ContactComponent, ProjectsComponent, SkillsComponent],
+  imports: [NgFor, RouterOutlet, SidebarComponent, IntroComponent, ContactComponent, ProjectsComponent, SkillsComponent, ExperienceComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
