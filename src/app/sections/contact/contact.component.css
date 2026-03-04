@@ -19,3 +19,19 @@ textarea {
 button {
     margin-top: 15px;
 }
+
+.send-btn {
+    background: black;
+    border: 2px solid #ff00ff;
+    color: #ff00ff;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.send-btn:hover {
+  background: #ff00ff;
+  color: black;
+  box-shadow: 0 0 15px #ff00ff;
+}

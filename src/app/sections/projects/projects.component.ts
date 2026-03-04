@@ -15,40 +15,42 @@ export class ProjectsComponent {
 
   projects = [
     {
-      title: 'AI Chatbot',
-      shortDesc: 'Smart chatbot with NLP',
-      description: 'An AI-powered chatbot integrated with WordPress and Flask backend.',
-      tech: 'Angular, Flask, MongoDB'
+      title: 'AI Support Chatbot',
+      bullets: [
+        'Developed using Gemini API',
+        'Built secure Flask APIs',
+        'Handled real-time user queries',
+        'Implemented MongoDB for data storage',
+        'Designed user friendly frontend interface',
+      ],
+      tech: ['HTML/CSS', 'JavaScript', 'Flask', 'MongoDB', 'REST API']
     },
     {
-      title: 'Weather App',
-      shortDesc: 'Live weather tracking',
-      description: 'Real-time weather app using public APIs.',
-      tech: 'Angular, API, CSS'
+      title: 'Food Delivery Web App',
+      bullets: [
+        'Built responsive frontend with HTML/CSS/JS',
+        'Implemented PHP backend with MySQL',
+        'Razerpay integration for payments'
+      ],
+      tech: ['HTML/CSS/JS', 'PHP', 'MySQL']
     },
     {
-      title: 'Realtime Chat',
-      shortDesc: 'WebSocket based chat',
-      description: 'Realtime chat system with authentication.',
-      tech: 'Flask, WebSocket, MongoDB'
+      title: 'E-commerce Clothing Store',
+      bullets: [
+        'Built responsive frontend with HTML/CSS/JS and Backend with PHP and MySQL',
+        'Implemented user simple authentication and product management',
+        'Razerpay integration for payments',
+        'Designed database schema for products, users, and orders'
+      ],
+      tech: ['HTML/CSS/JS', 'PHP', 'MySQL']
     },
     {
-      title: 'Portfolio',
-      shortDesc: 'Gamer style portfolio',
-      description: 'Pixel-themed single page portfolio.',
-      tech: 'Angular, CSS'
-    },
-    {
-      title: 'Admin Panel',
-      shortDesc: 'Secure admin dashboard',
-      description: 'Admin panel with role-based access.',
-      tech: 'Angular, JWT'
-    },
-    {
-      title: 'API System',
-      shortDesc: 'REST API backend',
-      description: 'Secure REST APIs with authentication.',
-      tech: 'Flask, MySQL'
+      title: 'Movie Information Website',
+      bullets: [
+        'Built responsive frontend with HTML/CSS/JS and PHP backend with MySQL',
+        'Designed database schema for movies, genres, and ratings'
+      ],
+      tech: ['HTML/CSS/JS', 'PHP', 'MySQL']
     }
   ];
 

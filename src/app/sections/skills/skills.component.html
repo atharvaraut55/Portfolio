@@ -1,12 +1,9 @@
-<h2 style="margin-bottom: 20px;">SKILLS</h2>
+<h2 style="margin-bottom: 20px">SKILLS</h2>
 
-<div class="skill" *ngFor="let skill of skills">
-  <div class="skill-header">
-    <span>{{ skill.name }}</span>
-    <span>{{ skill.level }} XP</span>
-  </div>
-
-  <div class="xp-bar">
-    <div class="xp-fill" [style.width.%]="skill.level"></div>
+<div class="skills-grid">
+  <div class="skill-card" *ngFor="let skill of skills">
+    <div class="skill-content">
+      <span class="skill-name">{{ skill.name }}</span>
+    </div>
   </div>
 </div>

@@ -8,20 +8,41 @@
     </div>
 
     <div class="card-hover">
-      <p>{{ project.shortDesc }}</p>
+      <!-- <p>{{ project.bullets }}</p> -->
       <span>CLICK TO OPEN</span>
     </div>
   </div>
 </div>
 <!-- </div> -->
+
 <!-- MODAL -->
+<!-- PROJECT MODAL -->
 <div class="modal" *ngIf="selectedProject">
   <div class="modal-content">
-    <h2>{{ selectedProject.title }}</h2>
-    <p>{{ selectedProject.description }}</p>
 
-    <p><strong>Tech:</strong> {{ selectedProject.tech }}</p>
+    <!-- TITLE -->
+    <h2 class="modal-title">
+      {{ selectedProject.title }}
+    </h2>
 
-    <button (click)="close()">CLOSE</button>
+    <!-- BULLETS -->
+    <ul class="modal-points">
+      <li *ngFor="let point of selectedProject.bullets">
+        {{ point }}
+      </li>
+    </ul>
+
+    <!-- TECHNOLOGIES -->
+    <div class="modal-tech">
+      <span *ngFor="let tech of selectedProject.tech">
+        {{ tech }}
+      </span>
+    </div>
+
+    <!-- CLOSE BUTTON -->
+    <button class="close-btn" (click)="close()">
+      ✖ CLOSE
+    </button>
+
   </div>
 </div>
