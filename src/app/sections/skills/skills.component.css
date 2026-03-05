@@ -13,7 +13,7 @@
   padding: 35px 20px;
   text-align: center;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  cursor: pointer;
+  /* cursor: pointer; */
 }
 
 /* Glowing border base */
@@ -63,6 +63,7 @@
   transform: translateY(-8px) scale(1.05);
   box-shadow: 0 10px 20px rgba(0, 255, 204, 0.2);
   border-color: transparent;
+  cursor: default;
 }
 
 .skill-card:hover::before {

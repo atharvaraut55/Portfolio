@@ -19,6 +19,8 @@
   color: #00ffcc;
   text-decoration: none;
   transition: 0.3s;
+  cursor: pointer;
+  user-select: none;
 }
 
 .sidebar a:hover {

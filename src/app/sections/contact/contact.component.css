@@ -1,4 +1,4 @@
-form {
+/* form {
     max-width: 500px;
 }
 
@@ -34,4 +34,38 @@ button {
   background: #ff00ff;
   color: black;
   box-shadow: 0 0 15px #ff00ff;
+} */
+
+.contact-info{
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    color: #ccc;   
+    margin-top: 40px;
+}
+
+.contact-email {
+    margin-bottom: 40px;
+}
+
+.contact-email a {
+    color: #00ffcc;
+    text-decoration: none;
+}
+
+.contact-email a:hover {
+    text-decoration: underline;
+    color: #ff00ff;
+}
+
+.contact-phone a {
+    color: #00ffcc;
+    font-size: 1.1rem;
+}
+
+.contact-phone a:hover {
+    text-decoration: underline;
+    color: #ff00ff;
 }

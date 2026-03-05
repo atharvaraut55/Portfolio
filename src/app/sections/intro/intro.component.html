@@ -3,36 +3,63 @@
   <!-- LEFT: TERMINAL -->
   <div class="intro-content">
     <div class="terminal">
-      <p>{{ displayedText }}<span class="cursor">█</span></p>
+      <div class="terminal-bar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="terminal-title">player_init.sh</span>
+      </div>
+      <div class="terminal-body">
+        <p>{{ displayedText }}<span class="cursor">█</span></p>
+      </div>
     </div>
 
     <div class="intro-buttons">
-      <button (click)="openResume()" class="send-btn">RESUME</button>
-      <button (click)="scrollToContact()" >HIRE ME</button>
+      <button class="btn-primary" (click)="openResume()">
+        <span>RESUME</span>
+      </button>
+      <button class="btn-secondary" (click)="scrollToContact()">
+        <span>HIRE ME</span>
+      </button>
     </div>
   </div>
 
   <!-- RIGHT: PROFILE CARD -->
   <div class="profile-card">
-    <h3>ATHARVA RAUT</h3>
-    <p class="role">Full Stack Developer</p>
+    <div class="card-glow"></div>
 
-    <div class="stats">
-      <div>
-        <span class="label">Experience  </span>
-        <span class="value">0.9+ Years</span>
+    <div class="card-header">
+      <div class="avatar-ring">
+        <div class="avatar-inner">AR</div>
       </div>
-
-      <!-- <div>
-        <span class="label">Total XP  </span>
-        <span class="value">  {{ totalXP }} XP</span>
-      </div> -->
+      <div class="card-title">
+        <h3>ATHARVA RAUT</h3>
+        <p class="role">Full Stack Developer</p>
+      </div>
     </div>
 
-    <!-- SOCIALS (OPTIONAL) -->
+    <div class="divider"></div>
+
+    <div class="stats">
+      <div class="stat-item">
+        <span class="label">EXPERIENCE</span>
+        <span class="value">0.9+ YRS</span>
+      </div>
+      <div class="stat-item">
+        <span class="label">PROJECTS</span>
+        <span class="value">6+</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
     <div class="socials">
-      <span (click)="openLink('https://github.com/atharvaraut55')">GitHub</span>
-      <span (click)="openLink('https://www.linkedin.com/in/atharva-raut-/')">LinkedIn</span>
+      <span class="social-link" (click)="openLink('https://github.com/atharvaraut55')">
+        <span class="social-icon">⌥</span> GITHUB
+      </span>
+      <span class="social-link" (click)="openLink('https://www.linkedin.com/in/atharva-raut-/')">
+        <span class="social-icon">◈</span> LINKEDIN
+      </span>
     </div>
   </div>
 
