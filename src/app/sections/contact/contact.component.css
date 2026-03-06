@@ -69,3 +69,16 @@ button {
     text-decoration: underline;
     color: #ff00ff;
 }
+
+@media (max-width: 768px) {
+  .contact-info {
+    padding: 16px;
+    margin-top: 24px;
+  }
+
+  .contact-email a,
+  .contact-phone a {
+    font-size: 0.75rem;
+    word-break: break-all;
+  }
+}

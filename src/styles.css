@@ -1,14 +1,14 @@
 /* You can add global styles to this file, and also import other style files */
 @font-face {
-  font-family: 'Pixel';
-  src: url('../src/assets/fonts/PressStart2P-Regular.ttf');
+  font-family: "Pixel";
+  src: url("../src/assets/fonts/PressStart2P-Regular.ttf");
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Pixel';
+  font-family: "Pixel";
 }
 
 html,
@@ -23,10 +23,16 @@ body {
   /* 🎮 FIXED GAMER BACKGROUND */
   background:
     linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
-    url('./assets/background\ 5.gif') center center / cover no-repeat fixed;
+    url('./assets/background 5.gif') center center / cover no-repeat fixed;
 
   color: #00ffcc;
   overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 60px; /* space for the bottom sidebar nav */
+  }
 }
 
 section {
@@ -34,6 +40,13 @@ section {
   padding: 100px 100px;
   background: transparent;
   position: relative;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 80px 20px 60px 20px;
+    min-height: auto;
+  }
 }
 
 h1,
@@ -48,7 +61,7 @@ h2 {
 }
 
 #intro::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
 }

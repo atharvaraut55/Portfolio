@@ -27,3 +27,24 @@
   color: #ff00ff;
   text-shadow: 0 0 10px #ff00ff;
 }
+
+@media (max-width: 768px) {
+  .sidebar {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 12px 10px;
+    padding-top: 12px;
+    font-size: 9px;
+    border-top: 1px solid #00ffcc33;
+  }
+
+  .sidebar a {
+    writing-mode: horizontal-tb;
+    margin: 0;
+  }
+}
