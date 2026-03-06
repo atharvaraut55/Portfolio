@@ -15,7 +15,9 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class IntroComponent implements OnInit, OnDestroy {
-  text = `> PLAYER CONNECTED \n> NAME: ATHARVA RAUT \n> SYSTEM READY \n"I take on work that challenges me,\nwhere I can learn and grow,\nand ideally does both."\n> `;
+  // text = `> PLAYER CONNECTED \n> NAME: ATHARVA RAUT \n> SYSTEM READY \n"I take on work that challenges me,\nwhere I can learn and grow,\nand ideally does both."\n> `;
+  text = `> PLAYER CONNECTED \n> NAME: ATHARVA RAUT \n> SYSTEM READY 
+    \n"I can do whatever you need, as long as I'm learning something or getting paid well enough for my time — preferably both."\n> `;
 
   displayedText = '';
   private index = 0;
