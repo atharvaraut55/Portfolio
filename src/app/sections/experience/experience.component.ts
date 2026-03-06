@@ -12,26 +12,26 @@ export class ExperienceComponent {
 
   experiences = [
     {
-      title: 'Frontend Developer Intern',
-      company: 'Tech Company',
-      duration: 'Jan 2024 – Jun 2024',
+      title: 'Project Intern',
+      company: 'SPPU Research Park Foundation',
+      duration: 'December 2025 – Present',
       points: [
-        'Built Angular components with reusable architecture',
+        'Built AI support chatbot for research park foundation website',
         'Improved UI performance and responsiveness',
         'Collaborated with backend team for API integration'
       ],
-      tech: ['Angular', 'TypeScript', 'CSS', 'REST API']
+      tech: ['FLask', 'Python', 'HTML/CSS', 'REST API']
     },
     {
-      title: 'Full Stack Developer',
-      company: 'Startup Project',
-      duration: 'Jul 2024 – Present',
+      title: 'Web Developer Intern',
+      company: 'Sarhad College',
+      duration: 'October 2024 – March 2025',
       points: [
-        'Designed REST APIs using Flask',
-        'Integrated MongoDB with secure authentication',
-        'Deployed applications on cloud'
+        'Developed a PHP/MySQL-based system for student login and transfer certificate generation.',
+        'Improved UI/UX using HTML/CSS for better student navigation',
+        'Designed backend database structure'
       ],
-      tech: ['Flask', 'MongoDB', 'Angular', 'JWT']
+      tech: ['PHP', 'MySQL', 'HTML/CSS']
     }
   ];
 

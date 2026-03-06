@@ -13,6 +13,40 @@
   box-shadow: 0 0 20px #00ffcc;
 }
 
+.experience-card:hover {
+  /* transform: translateY(-8px) scale(1.05);*/
+  box-shadow: 0 10px 20px rgba(0, 255, 204, 0.2);
+  border-color: #ff00ff;
+  cursor: default;
+  text-shadow: 0 0 2px #00ffcc, 0 0 20px #ff00ff;  
+  /* transform: scale(1.1); */
+
+}
+
+.experience-card:hover::before {
+  opacity: 1;
+  animation: borderGlow 3s linear infinite;
+}
+
+/* .experience-card:hover::after {
+  background: #1a1a1a;
+} */
+
+@keyframes borderGlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
 /* HEADER */
 .exp-header {
   display: flex;
