@@ -1,92 +1,137 @@
+/* ══════════════════════════════════
+   SKILLS SECTION — PREMIUM GRID
+   ══════════════════════════════════ */
+
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 25px;
-  margin-top: 30px;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
 }
 
+/* ── CARD ── */
 .skill-card {
   position: relative;
-  background: #111;
-  border: 1px solid #333;
-  border-radius: 8px;
-  padding: 35px 20px;
+  background: rgba(8, 8, 20, 0.8);
+  border: 1px solid rgba(0, 255, 204, 0.15);
+  border-radius: 12px;
+  padding: 32px 16px;
   text-align: center;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  /* cursor: pointer; */
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  cursor: default;
 }
 
-/* Glowing border base */
+/* animated gradient border on hover using ::before */
 .skill-card::before {
   content: '';
   position: absolute;
   top: -2px; left: -2px; right: -2px; bottom: -2px;
-  background: linear-gradient(45deg, #00ffcc, #ff00ff, #00ffcc);
-  background-size: 300%;
-  z-index: 0;
+  background: linear-gradient(135deg, var(--cyan), var(--magenta), var(--cyan));
+  background-size: 400%;
+  z-index: -1;
   opacity: 0;
-  border-radius: 10px;
+  border-radius: 14px;
   transition: opacity 0.4s ease;
 }
 
-/* Dark inner card to cover most of the gradient */
+/* inner dark fill */
 .skill-card::after {
   content: '';
   position: absolute;
   top: 1px; left: 1px; right: 1px; bottom: 1px;
-  background: #151515;
-  z-index: 1;
-  border-radius: 7px;
+  background: rgba(8, 8, 20, 0.95);
+  z-index: 0;
+  border-radius: 11px;
   transition: background 0.4s ease;
+}
+
+/* inner shimmer sweep */
+.skill-card .shimmer {
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0,255,204,0.06), transparent);
+  transform: skewX(-20deg);
+  transition: none;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .skill-content {
   position: relative;
   z-index: 2;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   height: 100%;
+  gap: 10px;
+}
+
+.skill-icon {
+  font-size: 28px;
+  transition: transform 0.4s ease;
+  display: block;
 }
 
 .skill-name {
-  font-size: 1.3rem;
+  font-family: "Orbitron", "Pixel", monospace;
+  font-size: 0.6rem;
   font-weight: 600;
-  color: #ccc;
-  letter-spacing: 1px;
+  color: rgba(200, 220, 215, 0.8);
+  letter-spacing: 1.5px;
   text-transform: uppercase;
   transition: all 0.3s ease;
 }
 
-/* Hover effects */
+/* ── HOVER ── */
 .skill-card:hover {
-  transform: translateY(-8px) scale(1.05);
-  box-shadow: 0 10px 20px rgba(0, 255, 204, 0.2);
+  transform: translateY(-10px) scale(1.04);
+  box-shadow:
+    0 20px 40px rgba(0, 255, 204, 0.15),
+    0 0 0 1px rgba(0, 255, 204, 0.05);
   border-color: transparent;
-  cursor: default;
 }
 
 .skill-card:hover::before {
   opacity: 1;
-  animation: borderGlow 3s linear infinite;
+  animation: borderSpin 3s linear infinite;
 }
 
 .skill-card:hover::after {
-  background: #1a1a1a;
+  background: rgba(10, 10, 25, 0.97);
 }
 
 .skill-card:hover .skill-name {
   color: #fff;
-  text-shadow: 0 0 8px #00ffcc, 0 0 20px #ff00ff;
-  transform: scale(1.1);
+  text-shadow: 0 0 10px var(--cyan), 0 0 30px rgba(0,255,204,0.4);
 }
 
-@keyframes borderGlow {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+.skill-card:hover .skill-icon {
+  transform: scale(1.25) translateY(-2px);
+}
+
+@keyframes borderSpin {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
 
+/* ── STAGGER FADE-IN ANIMATION ── */
+.skill-card:nth-child(1)  { animation-delay: 0.05s; }
+.skill-card:nth-child(2)  { animation-delay: 0.10s; }
+.skill-card:nth-child(3)  { animation-delay: 0.15s; }
+.skill-card:nth-child(4)  { animation-delay: 0.20s; }
+.skill-card:nth-child(5)  { animation-delay: 0.25s; }
+.skill-card:nth-child(6)  { animation-delay: 0.30s; }
+.skill-card:nth-child(7)  { animation-delay: 0.35s; }
+.skill-card:nth-child(8)  { animation-delay: 0.40s; }
+.skill-card:nth-child(9)  { animation-delay: 0.45s; }
+.skill-card:nth-child(10) { animation-delay: 0.50s; }
+
+/* ── MOBILE ── */
 @media (max-width: 768px) {
   .skills-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -94,10 +139,14 @@
   }
 
   .skill-card {
-    padding: 24px 12px;
+    padding: 22px 10px;
   }
 
   .skill-name {
-    font-size: 0.85rem;
+    font-size: 0.5rem;
+  }
+
+  .skill-icon {
+    font-size: 22px;
   }
 }

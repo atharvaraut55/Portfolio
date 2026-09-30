@@ -1,7 +1,13 @@
+/* ═══════════════════════════════
+   APP COMPONENT — GLOBAL LAYOUT
+   ═══════════════════════════════ */
+
+/* ── REVEAL ANIMATION ── */
 .reveal {
   opacity: 0;
-  transform: translateY(80px);
-  transition: 1s ease;
+  transform: translateY(70px);
+  transition: opacity 1s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 1s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .reveal.active {
@@ -9,75 +15,28 @@
   transform: translateY(0);
 }
 
-#projects {
-  overflow: hidden;
-}
-
-.project-wrapper {
-  overflow: hidden;
-}
-
-.project-track {
-  display: flex;
-  gap: 40px;
-  padding-top: 40px;
-}
-
-.project-card {
-  min-width: 320px;
-  height: 220px;
-  background: #111;
-  border: 2px solid #00ffcc;
-  box-shadow: 0 0 20px #00ffcc;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.project-track {
-  display: flex;
-  gap: 40px;
-  overflow-x: scroll;
-  scroll-behavior: smooth;
-}
-
-.project-card {
-  min-width: 300px;
-  height: 200px;
-  background: #111;
-  border: 2px solid #00ffcc;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  box-shadow: 0 0 20px #00ffcc;
-}
-
-body {
-  cursor: none;
-}
-
-/* .glitch-cursor {
+/* ── CUSTOM CURSOR ── */
+.glitch-cursor {
   position: fixed;
-  width: 10px;
-  height: 10px;
-  border: 2px solid #00ffcc;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--cyan, #00ffcc);
+  border-radius: 50%;
   pointer-events: none;
   transform: translate(-50%, -50%);
-  animation: cursor-glitch 0.2s infinite;
   z-index: 9999;
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  mix-blend-mode: screen;
+  box-shadow: 0 0 8px rgba(0, 255, 204, 0.5);
 }
 
-@keyframes cursor-glitch {
-  0% {
-    box-shadow: 0 0 5px #00ffcc;
-  }
+.glitch-cursor.hover {
+  width: 40px;
+  height: 40px;
+  border-color: var(--magenta, #ff00ff);
+  background: rgba(255, 0, 255, 0.05);
+  box-shadow: 0 0 16px rgba(255, 0, 255, 0.4);
+}
 
-  50% {
-    box-shadow: 0 0 12px #ff00ff;
-  }
-
-  100% {
-    box-shadow: 0 0 5px #00ffcc;
-  }
-} */
+/* ── SECTION OVERFLOW (PROJECTS) ── */
+#projects { overflow: hidden; }

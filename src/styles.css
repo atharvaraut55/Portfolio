@@ -1,43 +1,83 @@
-/* You can add global styles to this file, and also import other style files */
+/* ═══════════════════════════════════════════
+   GLOBAL STYLES — PREMIUM GAMER PORTFOLIO
+   ═══════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap');
+
 @font-face {
   font-family: "Pixel";
   src: url("../src/assets/fonts/PressStart2P-Regular.ttf");
+}
+
+/* ── DESIGN TOKENS ── */
+:root {
+  --cyan:   #00ffcc;
+  --magenta: #ff00ff;
+  --cyan-dim: rgba(0, 255, 204, 0.15);
+  --magenta-dim: rgba(255, 0, 255, 0.15);
+  --bg-dark: #050508;
+  --bg-card: rgba(10, 10, 18, 0.85);
+  --border-cyan: rgba(0, 255, 204, 0.3);
+  --border-magenta: rgba(255, 0, 255, 0.3);
+  --text-primary: #e8f4f0;
+  --text-muted: #8899aa;
+  --glow-cyan: 0 0 20px rgba(0, 255, 204, 0.4), 0 0 60px rgba(0, 255, 204, 0.1);
+  --glow-magenta: 0 0 20px rgba(255, 0, 255, 0.4), 0 0 60px rgba(255, 0, 255, 0.1);
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Pixel";
+  font-family: "Pixel", monospace;
 }
 
-html,
-body {
+html, body {
   height: 100%;
   scroll-behavior: smooth;
 }
 
+/* ── BODY & BACKGROUND ── */
 body {
   margin: 0;
-
-  /* 🎮 FIXED GAMER BACKGROUND */
-  background:
-    linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
-    url('./assets/background 5.gif') center center / cover no-repeat fixed;
-
-  color: #00ffcc;
+  background: var(--bg-dark);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.78)),
+    url('./assets/background 5.gif');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text-primary);
   overflow-x: hidden;
+  /* subtle scanline overlay */
+}
+
+/* scanline overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 204, 0.015) 2px,
+    rgba(0, 255, 204, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
 }
 
 @media (max-width: 768px) {
   body {
-    padding-bottom: 60px; /* space for the bottom sidebar nav */
+    padding-bottom: 60px;
   }
 }
 
+/* ── SECTIONS ── */
 section {
   min-height: 100vh;
-  padding: 100px 100px;
+  padding: 100px 120px 100px 140px;
   background: transparent;
   position: relative;
 }
@@ -49,13 +89,80 @@ section {
   }
 }
 
-h1,
+/* ── SECTION HEADINGS ── */
 h2 {
-  text-shadow: 0 0 10px #00ffcc;
+  font-family: "Orbitron", "Pixel", monospace;
+  font-size: clamp(1.1rem, 3vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  position: relative;
+  display: inline-block;
+  text-shadow: var(--glow-cyan);
+  padding-bottom: 16px;
+  margin-bottom: 8px;
 }
 
+/* animated underline for section titles */
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--magenta), transparent);
+  animation: titleLine 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleLine {
+  0%   { width: 40%; opacity: 0.7; }
+  100% { width: 100%; opacity: 1; }
+}
+
+h1 {
+  font-family: "Orbitron", "Pixel", monospace;
+  text-shadow: var(--glow-cyan);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a12;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--cyan), var(--magenta));
+  border-radius: 3px;
+}
+
+/* ── SELECTION ── */
+::selection {
+  background: rgba(0, 255, 204, 0.25);
+  color: #fff;
+}
+
+/* ── CURSOR ── */
+body {
+  cursor: none;
+}
+
+/* ── GLOBAL REVEAL ANIMATION ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── INTRO SECTION ── */
 #intro {
-  image-rendering: pixelated;
   position: relative;
   z-index: 0;
 }
@@ -65,3 +172,7 @@ h2 {
   position: absolute;
   inset: 0;
 }
+
+/* ── PROJECT OVERFLOW ── */
+#projects { overflow: hidden; }
+.project-wrapper { overflow: hidden; }

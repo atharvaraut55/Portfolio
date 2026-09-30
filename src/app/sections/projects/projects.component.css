@@ -1,167 +1,286 @@
+/* ══════════════════════════════════════
+   PROJECTS SECTION — PREMIUM CARDS
+   ══════════════════════════════════════ */
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-  margin-top: 40px;
+  gap: 24px;
+  margin-top: 48px;
 }
 
-/* CARD */
+/* ── CARD ── */
 .project-card {
   position: relative;
-  height: 220px;
-  background: #111;
-  border: 2px solid #00ffcc;
-  box-shadow: 0 0 20px #00ffcc;
+  height: 240px;
+  background: rgba(8, 8, 20, 0.85);
+  border: 1px solid rgba(0, 255, 204, 0.2);
+  border-radius: 12px;
   cursor: pointer;
   overflow: hidden;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* FRONT */
+/* top accent line */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  opacity: 0.5;
+  transition: all 0.4s ease;
+}
+
+/* card number watermark */
+.project-card::after {
+  content: attr(data-index);
+  position: absolute;
+  bottom: 12px;
+  right: 16px;
+  font-family: "Orbitron", monospace;
+  font-size: 48px;
+  font-weight: 900;
+  color: rgba(0, 255, 204, 0.04);
+  line-height: 1;
+  pointer-events: none;
+  transition: color 0.4s ease;
+}
+
+.project-card:hover::after {
+  color: rgba(0, 255, 204, 0.08);
+}
+
+/* ── FRONT ── */
 .card-front {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   height: 100%;
+  padding: 24px;
+  gap: 12px;
+  transition: all 0.4s ease;
 }
 
 .card-front h3 {
+  font-family: "Orbitron", "Pixel", monospace;
+  font-size: 10px;
+  font-weight: 700;
   text-align: center;
+  color: #fff;
+  letter-spacing: 2px;
+  line-height: 1.6;
+  transition: all 0.4s ease;
 }
 
-/* HOVER DETAILS */
+.card-tag {
+  font-size: 7px;
+  color: var(--cyan);
+  letter-spacing: 1.5px;
+  background: rgba(0, 255, 204, 0.08);
+  border: 1px solid rgba(0, 255, 204, 0.2);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ── HOVER OVERLAY ── */
 .card-hover {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.9);
-  color: #00ffcc;
+  background: rgba(5, 5, 15, 0.95);
+  color: var(--cyan);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   opacity: 0;
-  transition: 0.4s;
+  transition: opacity 0.4s ease;
   text-align: center;
+  padding: 24px;
+  gap: 12px;
+  border-radius: 12px;
+}
+
+.card-hover p {
+  font-size: 8.5px;
+  line-height: 1.9;
+  color: rgba(200, 220, 215, 0.85);
+  max-width: 220px;
 }
 
 .card-hover span {
-  margin-top: 15px;
-  font-size: 10px;
-  color: #ff00ff;
+  font-size: 8px;
+  color: var(--magenta);
+  letter-spacing: 1.5px;
+  background: rgba(255, 0, 255, 0.08);
+  border: 1px solid rgba(255, 0, 255, 0.25);
+  padding: 5px 12px;
+  border-radius: 4px;
 }
 
-/* HOVER TRIGGER */
+.card-hover .view-btn {
+  margin-top: 8px;
+  background: transparent;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  padding: 8px 20px;
+  font-family: "Orbitron", "Pixel", monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.card-hover .view-btn:hover {
+  background: var(--cyan);
+  color: #000;
+  box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+}
+
+/* ── HOVER STATE ── */
+.project-card:hover {
+  border-color: rgba(255, 0, 255, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(255, 0, 255, 0.15),
+    0 12px 50px rgba(255, 0, 255, 0.2),
+    0 0 80px rgba(255, 0, 255, 0.05);
+  transform: translateY(-8px) scale(1.02);
+}
+
+.project-card:hover::before {
+  background: linear-gradient(90deg, transparent, var(--magenta), transparent);
+  opacity: 0.8;
+  left: 0; right: 0;
+}
+
 .project-card:hover .card-hover {
   opacity: 1;
 }
 
-.project-card:hover{
-  border: 2px solid #ff00ff;
-  box-shadow: 0 0 20px #ff00ff;
-  
-}
-
+/* ── MODAL ── */
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2000;
+  animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-content {
+  background: rgba(8, 8, 22, 0.98);
+  border: 1px solid rgba(0, 255, 204, 0.35);
+  border-radius: 16px;
+  padding: 36px;
+  width: 520px;
+  box-shadow:
+    0 0 0 1px rgba(0, 255, 204, 0.1),
+    0 20px 80px rgba(0, 255, 204, 0.2);
+  animation: modalSlideUp 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* top border glow */
+.modal-content::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--magenta), transparent);
+}
+
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .modal-title {
-  font-size: 24px;
+  font-family: "Orbitron", "Pixel", monospace;
+  font-size: 14px;
   font-weight: 800;
-  color: #ff00ff;
-  /* different accent */
+  color: var(--magenta);
   margin-bottom: 20px;
-  text-shadow: 0 0 12px #ff00ff;
+  text-shadow: 0 0 16px rgba(255, 0, 255, 0.5);
+  letter-spacing: 2px;
 }
 
 .modal-points {
   margin-bottom: 20px;
-  padding-left: 20px;
+  padding-left: 18px;
 }
 
-
 .modal-points li {
-  margin-bottom: 20px;
-  list-style: '▶ ';
-  color: #00ffcc;
-  font-size: 14px;
+  margin-bottom: 14px;
+  list-style: '▸ ';
+  color: rgba(200, 225, 215, 0.85);
+  font-size: 9px;
+  line-height: 1.9;
 }
 
 .modal-tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 25px;
+  gap: 8px;
+  margin-bottom: 28px;
 }
 
 .modal-tech span {
-  border: 1px solid #ff00ff;
-  color: #ff00ff;
-  padding: 6px 12px;
-  font-size: 10px;
-  background: rgba(255, 0, 255, 0.1);
+  border: 1px solid rgba(255, 0, 255, 0.35);
+  color: var(--magenta);
+  padding: 6px 14px;
+  font-size: 8px;
+  background: rgba(255, 0, 255, 0.08);
+  border-radius: 4px;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.modal-tech span:hover {
+  background: rgba(255, 0, 255, 0.2);
+  box-shadow: 0 0 10px rgba(255, 0, 255, 0.25);
 }
 
 .close-btn {
-  background: black;
-  border: 2px solid #ff00ff;
-  color: #ff00ff;
-  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid rgba(255, 0, 255, 0.5);
+  color: var(--magenta);
+  padding: 11px 24px;
   cursor: pointer;
-  font-size: 11px;
-  letter-spacing: 1px;
+  font-family: "Orbitron", "Pixel", monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  margin-top: 8px;
 }
 
 .close-btn:hover {
-  background: #ff00ff;
-  color: black;
-  box-shadow: 0 0 15px #ff00ff;
-}
-
-.modal-content {
-  background: black;
-  border: 2px solid #00ffcc;
-  padding: 30px;
-  width: 500px;
-  box-shadow: 0 0 40px #00ffcc;
+  background: var(--magenta);
+  color: #000;
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+  transform: translateY(-2px);
 }
 
 .modal button {
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
-.project-card:hover {
-  animation: glitch 0.4s infinite;
-}
-
-@keyframes glitch {
-  0% {
-    transform: translate(0);
-  }
-
-  20% {
-    transform: translate(-2px, 2px);
-  }
-
-  40% {
-    transform: translate(2px, -2px);
-  }
-
-  60% {
-    transform: translate(-2px, -1px);
-  }
-
-  80% {
-    transform: translate(1px, 2px);
-  }
-
-  100% {
-    transform: translate(0);
+/* ── MOBILE ── */
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -171,21 +290,25 @@
   }
 
   .project-card {
-    height: 180px;
+    height: 190px;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
   }
 
   .modal-content {
     width: 90vw;
-    padding: 20px;
+    padding: 24px 20px;
     max-height: 80vh;
     overflow-y: auto;
   }
 
   .modal-title {
-    font-size: 16px;
+    font-size: 11px;
   }
 
   .modal-points li {
-    font-size: 11px;
+    font-size: 8px;
   }
 }
